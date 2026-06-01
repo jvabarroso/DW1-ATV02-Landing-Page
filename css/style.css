@@ -1,0 +1,272 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fcf8f3; color: #2c241e; line-height: 1.5; }
+
+        :root {
+            --brand-gold: #e9b13b;
+            --brand-dark: #1c120e;
+            --brand-red: #8b3c2a;
+            --cream: #fcf8f3;
+        }
+
+        .site-header {
+            position: fixed; top: 0; width: 100%;
+            height: 70px;
+            background: rgba(28, 18, 14, 0.88);
+            backdrop-filter: blur(12px);
+            padding: 0 2rem;
+            z-index: 1050;
+            border-bottom: 1px solid rgba(255,215,170,0.15);
+            transition: all 0.3s ease;
+        }
+        /* classe adicionada via JS ao scroll */
+        .site-header.scrolled {
+            background: rgba(28, 18, 14, 0.97);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            height: 65px;
+        }
+
+        .header-container {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1280px; margin: 0 auto;
+            height: 100%;
+        }
+
+        /* 🍕 Logo renovada */
+        .logo {
+            display: flex; align-items: center; gap: 0.5rem;
+            text-decoration: none;
+        }
+        .logo-icon {
+            font-size: 2rem;
+            display: inline-block;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 2px 4px rgba(233,177,59,0.4));
+        }
+        .logo:hover .logo-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fadc9f;
+            letter-spacing: -0.3px;
+            line-height: 1.1;
+        }
+        .logo-tagline {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 400;
+            color: #c4a97a;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: -2px;
+        }
+        .logo-wrapper {
+            display: flex; flex-direction: column;
+        }
+
+        .nav-menu ul {
+            display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0;
+        }
+        .nav-menu a {
+            text-decoration: none; font-weight: 500;
+            color: #f3e7d3; font-size: 0.95rem;
+            transition: 0.2s;
+            position: relative;
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px;
+            bottom: -4px; left: 0;
+            background: var(--brand-gold);
+            transition: width 0.3s;
+        }
+        .nav-menu a:hover { color: var(--brand-gold); }
+        .nav-menu a:hover::after { width: 100%; }
+
+        .main-content { padding-top: 70px; }
+
+        section { scroll-margin-top: 90px; opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        .container-section {
+            max-width: 1280px; margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem; font-weight: 700;
+            color: var(--brand-red); text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: -0.3px;
+            position: relative;
+        }
+        h2:after {
+            content: ''; display: block; width: 60px; height: 3px;
+            background: var(--brand-gold); margin: 0.6rem auto 0;
+            border-radius: 4px;
+        }
+        .hero {
+            position: relative; height: 500px;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: white; overflow: hidden;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 0;
+        }
+        .hero-carousel {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%; z-index: 1;
+        }
+        .hero-carousel .carousel-inner,
+        .hero-carousel .carousel-item,
+        .hero-carousel img {
+            height: 100%; object-fit: cover;
+        }
+        .hero-carousel img {
+            width: 100%; filter: brightness(0.45) contrast(1.1);
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.3) 100%);
+            z-index: 2;
+        }
+        .hero-content {
+            position: relative; z-index: 3;
+            padding: 1.5rem; max-width: 750px;
+        }
+        .hero h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.4rem; font-weight: 800;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.5);
+            margin-bottom: 0.8rem;
+        }
+        .hero p {
+            font-size: 1.2rem; font-weight: 400;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+            margin-bottom: 1.8rem; opacity: 0.95;
+        }
+        .btn-relative-wrapper {
+            position: relative; display: inline-block;
+        }
+        .badge-oferta {
+            position: absolute; top: -12px; right: -12px;
+            background: var(--brand-gold); color: #2a1a14;
+            font-weight: 700; font-size: 0.7rem;
+            padding: 4px 12px; border-radius: 60px;
+            white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            letter-spacing: 0.5px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(233,177,59,0.6); }
+            70% { box-shadow: 0 0 0 12px rgba(233,177,59,0); }
+            100% { box-shadow: 0 0 0 0 rgba(233,177,59,0); }
+        }
+        .btn-hero {
+            background: var(--brand-gold); border: none; color: #2c1d15;
+            font-weight: 700; padding: 0.8rem 2.2rem;
+            border-radius: 44px; font-size: 1.1rem;
+            transition: 0.2s; box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            display: inline-block; text-decoration: none;
+        }
+        .btn-hero:hover { background: #ffc857; transform: scale(1.02); color: #1f130e; }
+
+        .carousel-control-prev,
+        .carousel-control-next { z-index: 4 !important; }
+
+        .cards-container {
+            display: flex; flex-wrap: wrap; gap: 1.8rem;
+            justify-content: center;
+        }
+        .pizza-card {
+            flex: 1 1 220px; max-width: 280px;
+            background: white; border-radius: 32px;
+            padding: 1.2rem 1.2rem 1.6rem;
+            text-align: center; transition: all 0.25s ease;
+            border: 1px solid #f0e1d4;
+            box-shadow: 0 8px 18px -6px rgba(0,0,0,0.06);
+        }
+        .pizza-card:hover {
+            transform: translateY(-6px);
+            border-color: #e9b13b80;
+            box-shadow: 0 20px 28px -12px rgba(139,44,29,0.18);
+        }
+        .pizza-card img {
+            width: 100%; height: 140px; object-fit: cover;
+            border-radius: 20px; margin-bottom: 0.8rem;
+        }
+        .pizza-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem; font-weight: 700;
+            color: #9e4a34; margin-bottom: 0.4rem;
+        }
+        .pizza-card p {
+            font-size: 0.85rem; color: #4f3e34; font-weight: 400;
+        }
+        .sobre-flex {
+            display: flex; align-items: center; gap: 2.5rem;
+            flex-wrap: wrap; background: #fefaf4;
+            padding: 2rem; border-radius: 48px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.03);
+        }
+        .sobre-imagem { flex: 1; min-width: 200px; }
+        .sobre-imagem img {
+            width: 100%; border-radius: 32px;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+        .sobre-imagem img:hover { transform: scale(1.02); }
+        .sobre-texto { flex: 1; }
+        .sobre-texto h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem; color: #763d2c;
+            margin-bottom: 0.8rem;
+        }
+        .info-blocks {
+            display: flex; justify-content: space-around;
+            flex-wrap: wrap; gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .info-item {
+            text-align: center; background: white;
+            padding: 1.2rem; border-radius: 48px;
+            flex: 1; min-width: 150px;
+            border: 1px solid #f0e0d0;
+            transition: 0.2s;
+        }
+        .info-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .info-item h4 { font-weight: 700; color: #aa5a42; margin-bottom: 0.5rem; }
+        .contact-form {
+            background: white; padding: 2rem;
+            border-radius: 40px; border: 1px solid #f0e2d6;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.02);
+        }
+        footer {
+            background: #201813; color: #ddd0c2;
+            padding: 1.5rem; text-align: center;
+            font-size: 0.85rem;
+        }
+        .footer-flex { display: flex; justify-content: center; align-items: center; gap: 0.5rem; }
+        .footer-logo-icon { font-size: 1.1rem; }
+
+        @media (max-width: 768px) {
+            .site-header { height: auto; padding: 0.6rem 2rem; }
+            .header-container { flex-direction: column; gap: 0.3rem; }
+            .nav-menu ul { gap: 1rem; }
+            .main-content { padding-top: 92px; }
+            .cards-container { flex-direction: column; align-items: center; }
+            .pizza-card { width: 100%; max-width: 320px; }
+            .sobre-flex { flex-direction: column; text-align: center; }
+            .info-blocks { flex-direction: column; align-items: center; }
+            .info-item { width: 80%; }
+            .hero { height: 400px; }
+            .hero h3 { font-size: 2.2rem; }
+            .logo-text { font-size: 1.6rem; }
+        }
